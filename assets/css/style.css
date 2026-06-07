@@ -1,0 +1,57 @@
+/* assets/css/style.css */
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
+}
+
+/* Navbar */
+.navbar-brand { font-size: 1.3rem; letter-spacing: 0.5px; }
+
+/* Cards */
+.card { border: none; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.card-header { font-size: .95rem; border-radius: 10px 10px 0 0 !important; }
+
+/* Tables */
+.table thead th { font-size: .85rem; letter-spacing: .3px; }
+.table td       { vertical-align: middle; font-size: .9rem; }
+
+/* Login page card */
+.card.shadow-lg { border-radius: 16px; overflow: hidden; }
+
+/* Stat cards */
+.card.bg-primary,
+.card.bg-success,
+.card.bg-info,
+.card.bg-warning,
+.card.bg-danger { border-radius: 12px; }
+
+.card .card-footer { background: rgba(255,255,255,.15); border-top: 1px solid rgba(255,255,255,.2); }
+.card .card-footer a { text-decoration: none; font-size: .85rem; }
+
+/* Badge */
+.badge { font-size: .75rem; padding: .35em .65em; }
+
+/* Form controls */
+.form-control:focus,
+.form-select:focus { border-color: #0d6efd; box-shadow: 0 0 0 .2rem rgba(13,110,253,.15); }
+
+/* Sidebar highlight (future use) */
+.nav-link.active { font-weight: 600; }
+
+/* Grade input */
+.grade-input { text-align: center; }
+
+/* Responsive table scroll */
+.table-responsive-sm { overflow-x: auto; }
+
+/* Footer */
+footer { font-size: .85rem; }
+
+/* Alert */
+.alert { border-radius: 8px; }
+
+/* Attendance badges */
+.badge.bg-success { background-color: #198754 !important; }
+.badge.bg-danger  { background-color: #dc3545 !important; }
+.badge.bg-warning { background-color: #ffc107 !important; color: #000 !important; }

@@ -1,0 +1,38 @@
+<?php
+// student/notices.php
+require_once '../config/constants.php';
+require_once '../config/db.php';
+require_once '../includes/auth.php';
+require_once '../includes/functions.php';
+requireRole(ROLE_STUDENT);
+
+$pdo = getDB();
+$notices = $pdo->query(
+    "SELECT n.*, u.name AS posted_by FROM notices n
+     JOIN users u ON n.posted_by = u.id
+     WHERE n.target IN ('all','student')
+     ORDER BY n.created_at DESC"
+)->fetchAll();
+
+include '../includes/header.php';
+?>
+
+<h4 class="mb-3"><i class="bi bi-megaphone"></i> Notices & Circulars</h4>
+
+<?php if ($notices): ?>
+  <?php foreach ($notices as $n): ?>
+    <div class="card mb-3">
+      <div class="card-header d-flex justify-content-between">
+        <strong><?= clean($n['title']) ?></strong>
+        <small class="text-muted"><?= formatDate($n['created_at']) ?> — <?= clean($n['posted_by']) ?></small>
+      </div>
+      <div class="card-body">
+        <?= nl2br(clean($n['content'])) ?>
+      </div>
+    </div>
+  <?php endforeach; ?>
+<?php else: ?>
+  <div class="alert alert-info">No notices posted yet.</div>
+<?php endif; ?>
+
+<?php include '../includes/footer.php'; ?>
